@@ -1,0 +1,224 @@
+{
+  "info": {
+    "name": "Dahira",
+    "description": "Collection de tests pour l'API REST de gestion du Dahira (Projet 3 - Spring Boot)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Membre",
+      "item": [
+        {
+          "name": "Ajouter un membre",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nom\": \"Diop\",\n    \"prenom\": \"Awa\",\n    \"telephone\": \"770000000\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/membres", "host": ["{{baseUrl}}"], "path": ["api", "membres"] }
+          }
+        },
+        {
+          "name": "Liste des membres",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/membres", "host": ["{{baseUrl}}"], "path": ["api", "membres"] }
+          }
+        },
+        {
+          "name": "Détail d'un membre",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/membres/1", "host": ["{{baseUrl}}"], "path": ["api", "membres", "1"] }
+          }
+        },
+        {
+          "name": "Modifier un membre",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nom\": \"Diop\",\n    \"prenom\": \"Awa\",\n    \"telephone\": \"771111111\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/membres/1", "host": ["{{baseUrl}}"], "path": ["api", "membres", "1"] }
+          }
+        },
+        {
+          "name": "Supprimer un membre",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/membres/1", "host": ["{{baseUrl}}"], "path": ["api", "membres", "1"] }
+          }
+        },
+        {
+          "name": "ID inexistant (404)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/membres/999", "host": ["{{baseUrl}}"], "path": ["api", "membres", "999"] }
+          }
+        },
+        {
+          "name": "Nom vide (400 - validation)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nom\": \"\",\n    \"prenom\": \"Test\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/membres", "host": ["{{baseUrl}}"], "path": ["api", "membres"] }
+          }
+        },
+        {
+          "name": "Membres cotisants du mois",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/membres/cotisants?mois=2026-08",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "membres", "cotisants"],
+              "query": [{ "key": "mois", "value": "2026-08" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cotisation",
+      "item": [
+        {
+          "name": "Cotiser",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"membreId\": 1,\n    \"montant\": 1500\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/cotisations", "host": ["{{baseUrl}}"], "path": ["api", "cotisations"] }
+          }
+        },
+        {
+          "name": "Cotiser montant trop bas (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"membreId\": 1,\n    \"montant\": 500\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/cotisations", "host": ["{{baseUrl}}"], "path": ["api", "cotisations"] }
+          }
+        },
+        {
+          "name": "Cotiser membre inexistant (404)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"membreId\": 999,\n    \"montant\": 1500\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/cotisations", "host": ["{{baseUrl}}"], "path": ["api", "cotisations"] }
+          }
+        },
+        {
+          "name": "Lister les cotisations",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/cotisations", "host": ["{{baseUrl}}"], "path": ["api", "cotisations"] }
+          }
+        },
+        {
+          "name": "Détail d'une cotisation",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/cotisations/1", "host": ["{{baseUrl}}"], "path": ["api", "cotisations", "1"] }
+          }
+        },
+        {
+          "name": "Lister les cotisations d'un membre",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/cotisations/membre/1", "host": ["{{baseUrl}}"], "path": ["api", "cotisations", "membre", "1"] }
+          }
+        },
+        {
+          "name": "Supprimer une cotisation",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/cotisations/1", "host": ["{{baseUrl}}"], "path": ["api", "cotisations", "1"] }
+          }
+        },
+        {
+          "name": "Supprimer une cotisation inexistante (404)",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/cotisations/999", "host": ["{{baseUrl}}"], "path": ["api", "cotisations", "999"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Evenement",
+      "item": [
+        {
+          "name": "Ajouter un événement",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"titre\": \"Gamou annuel\",\n    \"date\": \"2026-09-15\",\n    \"lieu\": \"Grande mosquée\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/evenements", "host": ["{{baseUrl}}"], "path": ["api", "evenements"] }
+          }
+        },
+        {
+          "name": "Liste des événements",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/evenements", "host": ["{{baseUrl}}"], "path": ["api", "evenements"] }
+          }
+        },
+        {
+          "name": "Détail d'un événement",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/evenements/1", "host": ["{{baseUrl}}"], "path": ["api", "evenements", "1"] }
+          }
+        },
+        {
+          "name": "Inscrire un membre à un événement",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{baseUrl}}/api/evenements/1/inscrire/1", "host": ["{{baseUrl}}"], "path": ["api", "evenements", "1", "inscrire", "1"] }
+          }
+        },
+        {
+          "name": "Double inscription (409 - conflit)",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{baseUrl}}/api/evenements/1/inscrire/1", "host": ["{{baseUrl}}"], "path": ["api", "evenements", "1", "inscrire", "1"] }
+          }
+        },
+        {
+          "name": "Supprimer un événement",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/evenements/1", "host": ["{{baseUrl}}"], "path": ["api", "evenements", "1"] }
+          }
+        }
+      ]
+    }
+  ]
+}
